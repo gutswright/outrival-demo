@@ -8,7 +8,7 @@ from pipecat.pipeline.worker import PipelineWorker
 from pipecat.processors.aggregators.llm_context import LLMContext
 from pipecat.services.openai.llm import OpenAILLMService
 
-from settings import BOT_A, BOT_B, OPENING, BotSettings
+from settings import BOT_A, BOT_A_OPENING, BOT_B, BotSettings
 
 Messages = tuple[dict[str, str], ...]
 
@@ -80,7 +80,7 @@ class TurnCoordinator:
     async def _speak_opening(self):
         await self._prepare_and_speak(
             BOT_A.participant_id,
-            ({"role": "developer", "content": OPENING},),
+            ({"role": "developer", "content": BOT_A_OPENING},),
         )
 
     async def bot_stopped_speaking(self, bot_id: str):
@@ -206,7 +206,7 @@ class TurnCoordinator:
         messages = (
             {
                 "role": "user",
-                "content": f"{bot.settings.name} said: {bot.response_text}",
+                "content": f"{bot.settings.display_name} said: {bot.response_text}",
             },
         )
         if self._closing_phase == "finish_current":
@@ -214,8 +214,8 @@ class TurnCoordinator:
                 {
                     "role": "developer",
                     "content": (
-                        f"Briefly comment on {bot.settings.name}'s final point, then say "
-                        f"goodbye to {bot.settings.name}. Do not introduce a new topic."
+                        f"Briefly comment on {bot.settings.display_name}'s final point, then say "
+                        f"goodbye to {bot.settings.display_name}. Do not introduce a new topic."
                     ),
                 },
             )
@@ -224,7 +224,7 @@ class TurnCoordinator:
                 {
                     "role": "developer",
                     "content": (
-                        f"Reply to {bot.settings.name}'s goodbye with one brief farewell. Do not introduce a new topic."
+                        f"Reply to {bot.settings.display_name}'s goodbye with one brief farewell. Do not introduce a new topic."
                     ),
                 },
             )

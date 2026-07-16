@@ -79,7 +79,7 @@ async def create_room_access(
             helper,
             room.url,
             duration,
-            name=bot.name,
+            name=bot.display_name,
             participant_id=bot.participant_id,
         )
 

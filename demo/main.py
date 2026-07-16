@@ -8,6 +8,10 @@ import aiohttp
 from dotenv import load_dotenv
 from pipecat.transports.daily.utils import DailyRESTHelper
 from pipecat.workers.runner import WorkerRunner
+
+from bot import build_bot
+from coordinator import TurnCoordinator
+from daily_room import create_room_access
 from settings import (
     BOT_A,
     BOT_B,
@@ -15,10 +19,6 @@ from settings import (
     DAILY_API_URL,
     GOODBYE_LEAD_SECONDS,
 )
-
-from bot import build_bot
-from coordinator import TurnCoordinator
-from daily_room import create_room_access
 
 
 async def request_goodbye_after(delay: int, coordinator: TurnCoordinator):
@@ -49,7 +49,7 @@ async def run_conversation():
             ]
 
             runner = WorkerRunner()
-            await runner.add_workers(*(bot.worker for bot in bots))
+            await runner.add_workers(*(bot.worker for bot in bots))  # what do you call this expression?
             goodbye_delay = max(
                 0,
                 CONVERSATION_DURATION - GOODBYE_LEAD_SECONDS,

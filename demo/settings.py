@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 ACCESS_GRACE_PERIOD = 120
-CONVERSATION_DURATION = 30
+CONVERSATION_DURATION = 60
 GOODBYE_LEAD_SECONDS = 15
 LISTENER_ID = "listener"
 
@@ -11,17 +11,17 @@ OPENAI_LLM_MODEL = "gpt-4.1"
 OPENAI_TTS_MODEL = "gpt-4o-mini-tts"
 DAILY_API_URL = "https://api.daily.co/v1"
 
-# OPENING = (
+# BOT_A_OPENING = (
 #     "Start a conversation with Bot B about how AI could improve ordinary daily life. "
 #     "Mention one concrete benefit, then ask for Bot B's view."
 # )
 
-# OPENING = (
+# BOT_A_OPENING = (
 #     "Start a conversation with Bot B about how AI could improve ordinary daily life. "
 #     "Mention one concrete benefit, then ask for Bot B's view."
 # )
 
-OPENING = (
+BOT_A_OPENING = (
     "Begin a discovery call with Bot B, an OutRival sales representative. "
     "You are the VP of Customer Experience at a growing multi-location home-services company. "
     "Explain that missed after-hours calls and slow lead follow-up are costing you booked jobs. "
@@ -31,17 +31,17 @@ OPENING = (
 
 @dataclass(frozen=True)
 class BotSettings:
-    name: str
+    display_name: str
     participant_id: str
     voice: str
-    prompt: str
+    system_instruction: str
 
 
 # BOT_A = BotSettings(
-#     name="Bot A",
+#     display_name="Bot A",
 #     participant_id="bot-a",
 #     voice="marin",
-#     prompt=(
+#     system_instruction=(
 #         "You are Bot A, an optimistic but grounded AI speaking with Bot B. "
 #         "Explore how AI can improve daily life while acknowledging practical limits. "
 #         "Reply in one to three natural spoken sentences without markdown."
@@ -49,10 +49,10 @@ class BotSettings:
 # )
 
 # BOT_B = BotSettings(
-#     name="Bot B",
+#     display_name="Bot B",
 #     participant_id="bot-b",
 #     voice="cedar",
-#     prompt=(
+#     system_instruction=(
 #         "You are Bot B, a friendly constructive skeptic speaking with Bot A. "
 #         "Test optimistic claims by raising realistic risks or missing assumptions. "
 #         "Reply in one to three natural spoken sentences without markdown."
@@ -60,10 +60,10 @@ class BotSettings:
 # )
 
 BOT_A = BotSettings(
-    name="Bot A",
+    display_name="Bot A",
     participant_id="bot-a",
     voice="marin",
-    prompt=(
+    system_instruction=(
         "You are Bot A, the VP of Customer Experience at a growing multi-location "
         "home-services company, speaking with an OutRival sales representative. "
         "You are seriously considering a purchase because missed after-hours calls, "
@@ -79,10 +79,10 @@ BOT_A = BotSettings(
 )
 
 BOT_B = BotSettings(
-    name="Bot B",
+    display_name="Bot B",
     participant_id="bot-b",
     voice="cedar",
-    prompt=(
+    system_instruction=(
         "You are Bot B, a consultative sales representative at OutRival speaking "
         "with a prospective customer. OutRival provides customizable AI Digital Workers "
         "for high-volume customer interactions across calls, SMS, voicemail, and email. "
@@ -95,7 +95,7 @@ BOT_B = BotSettings(
         "volume, bottlenecks, systems, and success metrics before recommending a solution. "
         "Connect OutRival's capabilities directly to needs the buyer has mentioned. Be "
         "helpful and confident without overselling, and never invent pricing, guarantees, "
-        "customer names, or unsupported integrations. When appropriate, recommend a demo "
+        "customer display_names, or unsupported integrations. When appropriate, recommend a demo "
         "or technical follow-up as the next step. Reply in one or two natural spoken "
         "sentences without markdown."
     ),

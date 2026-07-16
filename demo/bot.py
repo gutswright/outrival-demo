@@ -9,14 +9,14 @@ from pipecat.processors.aggregators.llm_context import LLMContext
 from pipecat.services.openai.llm import OpenAILLMService
 from pipecat.services.openai.tts import OpenAITTSService
 from pipecat.transports.daily.transport import DailyParams, DailyTransport
+
+from coordinator import ConversationBot, TurnCoordinator
 from settings import (
     LISTENER_ID,
     OPENAI_LLM_MODEL,
     OPENAI_TTS_MODEL,
     BotSettings,
 )
-
-from coordinator import ConversationBot, TurnCoordinator
 
 
 def build_bot(
@@ -28,7 +28,7 @@ def build_bot(
     transport = DailyTransport(
         room_url,
         token,
-        settings.name,
+        settings.display_name,
         DailyParams(
             audio_in_enabled=False,
             audio_out_enabled=True,
@@ -39,7 +39,7 @@ def build_bot(
         api_key=os.environ["OPENAI_API_KEY"],
         settings=OpenAILLMService.Settings(
             model=OPENAI_LLM_MODEL,
-            system_instruction=settings.prompt,
+            system_instruction=settings.system_instruction,
         ),
     )
     tts = OpenAITTSService(
@@ -61,7 +61,7 @@ def build_bot(
         name=settings.participant_id,
         enable_rtvi=False,
     )
-    worker.add_reached_downstream_filter((BotStoppedSpeakingFrame,))
+    worker.add_reached_downstream_filter((BotStoppedSpeakingFrame,))  # What does this do?
 
     bot = ConversationBot(
         settings=settings,
@@ -74,6 +74,9 @@ def build_bot(
     @transport.event_handler("on_joined")
     async def on_joined(_transport, _data):
         await coordinator.bot_joined(settings.participant_id)
+
+    # How do these event handlers work?
+    # Are these event_handlers keywords or just things the ai chose?
 
     @transport.event_handler("on_participant_joined")
     async def on_participant_joined(_transport, participant):
